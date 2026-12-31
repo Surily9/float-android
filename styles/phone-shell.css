@@ -1557,9 +1557,14 @@ html.phone-shell-mobile .splash-shell-wrap .phone-frame {
 }
 
 /* Netlify free-plan badge sits in the bottom-right corner and can cover
-   the dock on phones. Lift the dock clear of it on small screens. */
+   the dock, chat input and bottom nav on phones. Reserve a strip at the
+   bottom of the whole shell so every screen ends above the badge. */
 @media (max-width: 600px) {
-  html.phone-shell-mobile .dock {
-    margin-bottom: calc(var(--home-dock-lift) + 60px);
+  html.phone-shell-mobile {
+    --phone-screen-height: calc(100vh - 64px);
+  }
+
+  html.phone-shell-mobile .app-root {
+    height: calc(100vh - 64px);
   }
 }
