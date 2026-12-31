@@ -1568,3 +1568,16 @@ html.phone-shell-mobile .splash-shell-wrap .phone-frame {
     height: calc(100vh - 64px);
   }
 }
+
+/* Large home clock: shrink on short screens so digits are not clipped
+   by their grid row. */
+@media (max-width: 600px) and (max-height: 860px) {
+  html.phone-shell-mobile .wg-lt-time {
+    font-size: calc(min(80px, 11vh) * var(--app-text-scale, 1));
+    line-height: 1.05;
+  }
+
+  html.phone-shell-mobile .wg-lt-date {
+    font-size: calc(14px * var(--app-text-scale, 1));
+  }
+}
