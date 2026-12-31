@@ -1460,3 +1460,98 @@ html.phone-shell-mobile .splash-shell-wrap .phone-frame {
 .folder-dots .dot.active {
   background: color-mix(in srgb, var(--c-home-label, #ffffff) 85%, transparent);
 }
+
+/* ── Short / wide phone screens (e.g. ~5.4" devices, browser chrome visible) ──
+   The desktop grid is designed around a 390×844 canvas. On shorter
+   viewports the six 1fr rows shrink below the fixed 84px icon-item
+   min-height, so labels overlap the next row. Compact the whole home
+   screen by height instead of width so nothing stacks. */
+@media (max-width: 600px) and (max-height: 820px) {
+  html.phone-shell-mobile .phone-shell {
+    --home-grid-top-offset: 52px;
+    --home-grid-bottom-trim: 6px;
+    --home-row-gap-y: 2px;
+    padding: 8px;
+  }
+
+  html.phone-shell-mobile .icon-grid,
+  html.phone-shell-mobile .dock {
+    --slot-size: clamp(50px, calc((100vh - 300px) / 6), 62px);
+    --slot-gap-x: 16px;
+    --slot-icon-width: min(54px, var(--slot-size));
+    --slot-icon-height: min(54px, var(--slot-size));
+  }
+
+  html.phone-shell-mobile .icon-item {
+    min-height: 0;
+    height: 100%;
+    gap: 3px;
+  }
+
+  html.phone-shell-mobile .icon-glyph-box {
+    width: min(50px, var(--slot-size, 50px));
+    height: min(50px, var(--slot-size, 50px));
+    border-radius: 14px;
+  }
+
+  html.phone-shell-mobile .icon-glyph {
+    width: 24px;
+    height: 24px;
+  }
+
+  html.phone-shell-mobile .icon-label {
+    font-size: calc(9px * var(--app-text-scale, 1));
+  }
+
+  html.phone-shell-mobile .page-controls {
+    margin-top: 2px;
+  }
+
+  html.phone-shell-mobile .dock {
+    min-height: 72px;
+    margin-top: 4px;
+    border-radius: 26px;
+  }
+
+  html.phone-shell-mobile .dock .dock-item {
+    min-height: 60px;
+  }
+
+  html.phone-shell-mobile .dock .dock-glyph-box {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Large clock / text widgets: keep them inside their grid rows. */
+  html.phone-shell-mobile .widget-glass {
+    max-height: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  html.phone-shell-mobile .phone-shell {
+    --home-grid-top-offset: 44px;
+    --home-grid-bottom-trim: 0px;
+  }
+
+  html.phone-shell-mobile .icon-grid,
+  html.phone-shell-mobile .dock {
+    --slot-size: clamp(46px, calc((100vh - 280px) / 6), 56px);
+    --slot-gap-x: 14px;
+  }
+
+  html.phone-shell-mobile .icon-glyph-box,
+  html.phone-shell-mobile .dock .dock-glyph-box {
+    width: 46px;
+    height: 46px;
+  }
+
+  html.phone-shell-mobile .dock {
+    min-height: 64px;
+  }
+
+  html.phone-shell-mobile .dock .dock-item {
+    min-height: 54px;
+  }
+}
